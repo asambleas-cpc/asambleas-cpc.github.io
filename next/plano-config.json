@@ -38,7 +38,18 @@
     },
     "printSettings": {
         "elementId": "basePB",
-        "zoom": -0.5
+        "zoom": -0.5,
+        "modes": {
+            "currentView": {
+                "label": "Vista actual"
+            },
+            "floorOverview": {
+                "label": "Piso actual"
+            },
+            "fullOverview": {
+                "label": "Vista general"
+            }
+        }
     },
     "definitions": {
         "prefixes": {

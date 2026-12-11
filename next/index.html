@@ -1332,8 +1332,10 @@
             <div id="map-title">
               <div class="dropdown">
                 <i class="material-symbols-outlined" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">map</i>
-                <ul class="dropdown-menu title-dropdown-menu">
-                  <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" id="print-map"><span class="material-symbols-outlined">print</span>Imprimir</a></li>
+                <ul class="dropdown-menu title-dropdown-menu" id="print-options">
+                  <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-print-mode="currentView"><span class="material-symbols-outlined">print</span>Vista actual</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-print-mode="floorOverview"><span class="material-symbols-outlined">layers</span>Piso actual</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-print-mode="fullOverview"><span class="material-symbols-outlined">map</span>Vista general</a></li>
                 </ul>
               </div>
               <div class="map-title-selectors">

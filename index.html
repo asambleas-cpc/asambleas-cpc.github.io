@@ -56,7 +56,7 @@
             <em> Centro&nbsp;Provincial<wbr/> de&nbsp;Convenciones</em>
           </h1>
         </header>
-        <p class="mb-5" id="intro">En julio y agosto se celebrará la serie de asambleas regionales de 2026 en
+        <p class="mb-5" id="intro">A partir de diciembre se celebrará la serie de asambleas de circuito de 2026/2027 en
           el <em>Centro Provincial de Convenciones</em> de Paraná. Este sitio contiene información importante para los
           asistentes.
         </p>
@@ -100,7 +100,7 @@
                 </div>
               </div>
               <div
-                class="card d-flex flex-row align-items-stretch card-themed-icon rounded-top-0 border-top-0 flex-grow-1"
+                class="card d-flex flex-row align-items-stretch d-none card-themed-icon rounded-top-0 border-top-0 flex-grow-1"
                 style="border-color: var(--alojamiento-color);">
                 <div class="icon-half" style="background-color: var(--alojamiento-color);">
                   <i class="material-symbols-outlined">hotel</i>
@@ -1276,7 +1276,7 @@
       </div>
     </section>
 
-    <section id="alojamiento" class="section-alojamiento snap-section"><i
+    <section id="alojamiento" class="section-alojamiento snap-section d-none"><i
         class="section-icon material-symbols-outlined">hotel</i>
       <div class="container pt-5">
         <h2 class="display-5">Dónde alojarse</h2>
@@ -1340,7 +1340,7 @@
       <div class="container pt-5">
         <div>
           <h1 class="display-5">¡Los esperamos!</h1>
-          <h3 class="display-6"><em>Comités de Asamblea<br> Asambleas Regionales 2026<wbr>Paraná 1, 2 y 3</em></h3>
+          <h3 class="display-6 d-none"><em>Comités de Asamblea<br> Asambleas Regionales 2026<wbr>Paraná 1, 2 y 3</em></h3>
         </div>
       </div>
     </section>
@@ -1448,9 +1448,13 @@
               <div class="dropdown">
                 <i class="material-symbols-outlined" data-bs-toggle="dropdown" aria-expanded="false"
                   style="cursor: pointer;">map</i>
-                <ul class="dropdown-menu title-dropdown-menu">
-                  <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" id="print-map"><span
-                        class="material-symbols-outlined">print</span>Imprimir</a></li>
+                <ul class="dropdown-menu title-dropdown-menu" id="print-options">
+                  <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-print-mode="currentView"><span
+                        class="material-symbols-outlined">print</span>Vista actual</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-print-mode="floorOverview"><span
+                        class="material-symbols-outlined">layers</span>Piso actual</a></li>
+                  <li><a class="dropdown-item d-flex align-items-center gap-2" href="#" data-print-mode="fullOverview"><span
+                        class="material-symbols-outlined">map</span>Vista general</a></li>
                 </ul>
               </div>
               <div class="map-title-selectors">

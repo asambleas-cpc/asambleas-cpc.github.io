@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         mapModal: document.getElementById('mapModal'),
         zoomIn: document.getElementById('zoom-in'),
         zoomOut: document.getElementById('zoom-out'),
-        printMap: document.getElementById('print-map'),
+        printMap: document.querySelectorAll('[data-print-mode]'),
         mainOffcanvasBody: document.getElementById('mainOffcanvasBody'),
         mapHeaderPanel: document.getElementById('map-header-panel')
     };
@@ -175,12 +175,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     function setupEventListeners() {
         dom.zoomIn.addEventListener('click', () => map.zoomIn());
         dom.zoomOut.addEventListener('click', () => map.zoomOut());
-        if (dom.printMap) {
-            dom.printMap.addEventListener('click', (event) => {
+        dom.printMap.forEach(el => {
+            el.addEventListener('click', (event) => {
                 event.preventDefault();
-                printMap();
+                printMap(el.dataset.printMode);
             });
-        }
+        });
 
         // map.on('moveend', rerenderSVG);
 
@@ -575,60 +575,54 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     /**
-     * Prepares the map for printing and triggers the print dialog.
+     * Convierte un elemento SVG a L.latLngBounds para Leaflet.
      */
-    function printMap() {
+    function getElementBounds(element) {
+        const bbox = element.getBBox();
+        const svgHeight = svgElement.viewBox.baseVal.height;
+        const southWest = L.latLng(svgHeight - (bbox.y + bbox.height), bbox.x);
+        const northEast = L.latLng(svgHeight - bbox.y, bbox.x + bbox.width);
+        return L.latLngBounds(southWest, northEast);
+    }
+
+    /**
+     * Prepara el mapa para impresión según el modo y abre el diálogo de impresión.
+     * @param {string} mode - 'currentView' | 'floorOverview' | 'fullOverview'
+     */
+    function printMap(mode = 'currentView') {
         const originalView = {
             center: map.getCenter(),
             zoom: map.getZoom()
         };
 
-        // Define the handler for after printing
         const afterPrintHandler = () => {
             document.body.classList.remove('printing-map');
-            // Restore the original view after printing is done
             map.setView(originalView.center, originalView.zoom, { animate: false });
-            map.invalidateSize(); // Resize back to normal
-            window.removeEventListener('afterprint', afterPrintHandler); // Clean up listener
+            map.invalidateSize();
+            window.removeEventListener('afterprint', afterPrintHandler);
         };
 
-        // Listen for the afterprint event
         window.addEventListener('afterprint', afterPrintHandler);
-
-        // 1. Apply print styles
         document.body.classList.add('printing-map');
-
-        // 2. Invalidate size to make the map aware of the new full-screen container
         map.invalidateSize();
 
-        // 3. Center on the print element from config
-        if (config.printSettings && config.printSettings.elementId) {
-            const element = svgElement.querySelector(`#${config.printSettings.elementId}`);
-            if (element) {
-                const bbox = element.getBBox();
-                const svgHeight = svgElement.viewBox.baseVal.height;
-                const southWest = L.latLng(svgHeight - (bbox.y + bbox.height), bbox.x);
-                const northEast = L.latLng(svgHeight - bbox.y, bbox.x + bbox.width);
-                const elementBounds = L.latLngBounds(southWest, northEast);
-                
-                map.fitBounds(elementBounds, { 
-                    animate: false, 
-                    padding: [20, 20]
+        if (mode === 'floorOverview' || mode === 'fullOverview') {
+            const elId = mode === 'fullOverview'
+                ? config.printSettings.elementId
+                : config.floors[currentActiveFloor].baseLayerId;
+            const el = svgElement.querySelector(`#${elId}`);
+            if (el) {
+                map.fitBounds(getElementBounds(el), {
+                    animate: false,
+                    padding: [50, 50],
+                    maxZoom: config.printSettings.zoom ?? -0.5
                 });
-
-                if (config.printSettings.zoom) {
-                    map.setZoom(config.printSettings.zoom, { animate: false });
-                }
-            } else {
-                console.warn(`Print element '${config.printSettings.elementId}' not found.`);
             }
         }
-        
-        // 4. Use a timeout to ensure rendering is complete before printing
+        // mode 'currentView' — no cambia la vista, imprime lo que el usuario ve
+
         setTimeout(() => {
             window.print();
-        }, 500); // Increased timeout for stability
+        }, 500);
     }
-
-    // Remove the old, separate afterprint listener to avoid duplication
 });
